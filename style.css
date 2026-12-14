@@ -1,0 +1,83 @@
+:root{font:500 16px/1.55 "Hiragino Sans","Yu Gothic",Meiryo,sans-serif;color:#28393d;background:#ecefee;--ink:#243338;--line:#bbc4c2;--mono:Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+body,h1,p{margin:0}
+body{padding:0 30px 46px;min-height:100svh;background:radial-gradient(ellipse at 0 100%,#f4e6da99,transparent 66%)}
+button,a,input{font:inherit;color:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+a,button{cursor:pointer}
+button{background:none;border:0;padding:0;font-weight:600}
+[hidden]{display:none!important}
+:focus-visible{outline-offset:4px;outline:3px solid #b25233}
+header,main{width:min(100%,1012px);margin-inline:auto}
+header a{display:inline-block;text-decoration:none;font-size:13px;padding:18px 0;font-weight:700}
+main{display:grid;grid-template-columns:1.25fr 1fr;gap:0 clamp(36px,6.4vw,86px);grid-template-rows:auto 1fr;margin-top:clamp(10px,calc((100svh - 720px)/4),74px);align-items:start}
+.intro{grid-row:1;grid-column:1;margin-bottom:24px}
+h1{display:flex;align-items:center;gap:16px;font:700 clamp(36px,3.8vw,46px)/1.3 "Hiragino Mincho ProN","Yu Mincho",serif;letter-spacing:.065em}
+h1 img{width:60px;height:auto}
+.intro p{font-size:16px;margin:10px 0 0;letter-spacing:.05em}
+.picture{grid-row:2;grid-column:1}
+canvas{display:block;width:100%;height:auto;box-shadow:0 1px 3px #28373820,0 14px 27px #28373816}
+.caption,.settings,.copy-row{display:flex;justify-content:space-between;align-items:center}
+.caption{padding-block:15px 0;font-size:13px;color:#536563}
+#reset,#all{font-size:13px;text-decoration:underline;text-underline-offset:4px;min-height:40px}
+.editor{grid-column:2;grid-row:1/span 2;min-width:0}
+#pick,.actions button{display:flex;align-items:center;justify-content:center;gap:9px;border:1px solid var(--ink);background:#fff;min-height:54px;border-radius:7px;font-weight:700}
+#pick{width:100%;background:var(--ink);color:#fff}
+button svg{width:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#privacy,#error,#warning,#fallback{font-size:12px;margin:9px 0 0;color:#526563}
+#error:empty,#warning:empty{display:none}
+#error,#fallback{color:#9b3a27}
+.settings{margin:25px 0 17px}
+.settings div{display:flex;gap:1px;background:#dae0df;border-radius:7px;padding:3px}
+.settings button{min-width:50px;font-size:14px;min-height:36px;border-radius:5px}
+#format button{font-size:13px;font-family:var(--mono);min-width:55px}
+.settings button[aria-pressed=true]{background:white;box-shadow:0 1px 4px #193e4233;color:#192a2c}
+#list{display:grid;gap:8px}
+#list button{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;font:600 15px/1.4 var(--mono);text-align:left;min-height:53px;padding:0 5px 0 0}
+.sample{height:53px;width:25%;border-radius:5px;box-shadow:inset 0 0 0 1px #23303b1a}
+.code{margin-right:auto}
+#list small{font:500 13px/1.4 var(--mono);color:#586b6b}
+#list svg{width:17px;stroke-width:1.6;color:#586b6b}
+.copy-row{font-size:12px;color:#4d6161;margin-top:5px}
+#all{color:var(--ink)}
+#manual{width:100%;font-family:var(--mono)}
+.actions{display:flex;gap:10px;margin-top:19px}
+.actions button{flex:1;background:transparent}
+#save{background:var(--ink);color:white;flex:1.15}
+#status:not(:empty){position:fixed;bottom:26px;left:50%;transform:translateX(-50%);background:#1e3837;color:#fff;padding:12px 21px;border-radius:8px;white-space:nowrap;max-width:95%;pointer-events:none;font-size:14px;box-shadow:0 4px 18px #0003}
+@media(hover:hover){button:hover{opacity:.82}a:hover{text-decoration:underline}}
+@media(max-width:920px){main{grid-template-columns:1.07fr 1fr}.actions button{font-size:14px}#list button{gap:10px;font-size:14px}.sample{width:21%}}
+@media(max-width:740px){
+ body{padding:0 18px 33px}
+ header,main{max-width:460px}
+ header a{font-size:12px;padding:12px 0}
+ main{display:block;margin-top:4px}
+ .intro{margin-bottom:18px}
+ h1{font-size:min(8.8vw,39px);gap:11px}
+ h1 img{width:43px}
+ .intro p{font-size:13px;margin-top:7px}
+ .caption{font-size:12px;margin:5px 0 10px;min-height:28px;padding:0}
+ #pick,.actions button{min-height:48px}
+ #privacy{font-size:11px}
+ .settings{margin:16px 0 10px}
+ .settings button,#format button{min-width:47px;min-height:34px}
+ #list{gap:6px}
+ #list button{font-size:13px;min-height:44px}
+ .sample{height:44px;width:23%}
+ .actions{margin-top:12px}
+}
+@media(max-width:350px){
+ #list button{gap:7px;font-size:12px}
+ #list small{font-size:11px}
+ .sample{width:19%}
+ .actions button{font-size:13px;gap:5px}
+ .copy-row,#all{font-size:11px}
+}
+
+/* Keep the background full bleed. Only the top controls need the inset. */
+.safe-actions {
+  box-sizing: border-box;
+  flex: none;
+  padding-top: var(--sukima-top, env(safe-area-inset-top, 0px));
+  padding-left: var(--sukima-left, env(safe-area-inset-left, 0px));
+  padding-right: var(--sukima-right, env(safe-area-inset-right, 0px));
+}

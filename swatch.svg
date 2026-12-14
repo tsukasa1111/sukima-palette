@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="116" height="108" viewBox="0 0 116 108">
+ <defs>
+  <g id="strip"><rect x="14" y="6" width="32" height="94" rx="5" fill="#fffdf6" stroke="#233443" stroke-width="2.8"/>
+  <rect x="18" y="10" width="24" height="21" rx="1" fill="currentColor"/>
+  <rect x="18" y="33" width="24" height="21" rx="1" fill="currentColor" opacity=".68"/>
+  <rect x="18" y="56" width="24" height="21" rx="1" fill="currentColor" opacity=".4"/></g>
+ </defs>
+ <g transform="translate(3 -6)">
+  <use href="#strip" color="#3f748d" transform="rotate(83 30 88)"/>
+  <use href="#strip" color="#5aa989" transform="rotate(55 30 88)"/>
+  <use href="#strip" color="#faba54" transform="rotate(27 30 88)"/>
+  <use href="#strip" color="#e76257"/>
+  <circle cx="30" cy="89" r="4" fill="#233443"/>
+ </g>
+</svg>
